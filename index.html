@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LabFAM | Servicio Técnico Informático Remoto</title>
+<meta name="description" content="Servicio técnico informático remoto: instalación de programas, mantenimiento integral y eliminación de virus y malware, sin moverte de tu casa.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#fbf8f9;--surface:#ffffff;--soft:#f6e9ee;--text:#2a2d3e;--muted:#5d6076;--brand:#b83c68;--brand-d:#8f2a50;--line:#eadfe4;--on-brand:#ffffff;--shadow:0 10px 30px rgba(143,42,80,.10);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14151d;--surface:#1c1e2a;--soft:#2a1d27;--text:#f1eff3;--muted:#b5b7c8;--brand:#e0709a;--brand-d:#c2467a;--line:#2e3040;--on-brand:#1a0f15;--shadow:0 10px 30px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#14151d;--surface:#1c1e2a;--soft:#2a1d27;--text:#f1eff3;--muted:#b5b7c8;--brand:#e0709a;--brand-d:#c2467a;--line:#2e3040;--on-brand:#1a0f15;--shadow:0 10px 30px rgba(0,0,0,.35)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Montserrat',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:34px;height:38px;flex:none}
+.brand b{display:block;font-size:22px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
+.brand small{display:block;font-size:10.5px;color:var(--muted);font-weight:500}
+nav{display:flex;gap:26px;font-size:14px;font-weight:600;color:var(--muted)}
+nav a:hover{color:var(--brand)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;border:2px solid var(--brand);background:var(--brand);color:var(--on-brand);transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px);background:var(--brand-d);border-color:var(--brand-d)}
+.btn.ghost{background:transparent;color:var(--brand)}
+.btn.ghost:hover{background:var(--soft)}
+.btn.sm{padding:9px 18px;font-size:14px}
+.hero{padding:72px 0 64px;background:radial-gradient(900px 400px at 85% 0%,var(--soft),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.badge{display:inline-block;background:var(--soft);color:var(--brand);font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px;margin-bottom:20px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.1;letter-spacing:-1.2px;margin:0 0 18px;font-weight:800}
+h1 em{font-style:normal;color:var(--brand)}
+.lead{font-size:18px;color:var(--muted);max-width:540px;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.card-hero{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:var(--shadow);text-align:center}
+.card-hero svg{width:120px;height:134px}
+.card-hero h3{margin:14px 0 6px;font-size:20px}
+.card-hero p{margin:0 0 18px;color:var(--muted);font-size:14px}
+.checks{list-style:none;margin:0;padding:0;text-align:left;display:grid;gap:10px;font-size:14px;font-weight:600}
+.checks li::before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:10px;border-radius:50%;background:var(--soft);color:var(--brand);font-size:12px}
+section{padding:80px 0}
+.alt{background:var(--surface);border-block:1px solid var(--line)}
+.eyebrow{color:var(--brand);font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+h2{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.8px;line-height:1.2;margin:8px 0 12px}
+.sub{color:var(--muted);max-width:620px;margin:0 0 44px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.ico{width:52px;height:52px;border-radius:14px;background:var(--soft);display:grid;place-items:center;margin-bottom:18px}
+.ico svg{width:26px;height:26px;stroke:var(--brand);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.card ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
+.card li{margin-bottom:4px}
+.card li::marker{color:var(--brand)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{position:relative;padding:28px;border-radius:20px;background:var(--bg);border:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--brand);color:var(--on-brand);font-weight:800;margin-bottom:16px}
+.step h3{margin:0 0 6px;font-size:17px}
+.step p{margin:0;color:var(--muted);font-size:14.5px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.why{padding:6px 0}
+.why .ico{margin-bottom:14px}
+.why h3{margin:0 0 6px;font-size:16px}
+.why p{margin:0;color:var(--muted);font-size:14px}
+.band{background:var(--brand-d);color:#fff;border-radius:28px;padding:56px 40px;text-align:center}
+.band h2{margin-top:0;color:#fff}
+.band p{margin:0 auto 28px;max-width:560px;color:rgba(255,255,255,.88)}
+.band .btn{background:#fff;color:var(--brand-d);border-color:#fff}
+.band .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.band .btn.ghost:hover{background:rgba(255,255,255,.12)}
+.band .cta{justify-content:center}
+.faq{max-width:760px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;font-size:15px}
+details p{color:var(--muted);font-size:14.5px;margin:10px 0 0}
+footer{padding:36px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:900px){nav{display:none}.hero .wrap,.grid3,.steps{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.hero{padding:44px 0}section{padding:56px 0}.band{padding:40px 22px}}
+@media (max-width:520px){.grid4{grid-template-columns:1fr}.btn.sm span{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 100 112"><path d="M50 4 94 22v28c0 28-20 46-44 58C26 96 6 78 6 50V22Z" fill="none" stroke="var(--brand)" stroke-width="5" stroke-linejoin="round"/><g fill="none" stroke="var(--brand)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="31" y="26" width="38" height="13" rx="3"/><rect x="31" y="41" width="38" height="13" rx="3"/><rect x="31" y="56" width="38" height="13" rx="3"/><path d="M50 69v8M30 79h40"/><rect x="46" y="75" width="8" height="7" rx="1.5"/><path d="M36 32.5h16M36 47.5h16"/></g><g fill="var(--brand)"><circle cx="60" cy="32.5" r="1.8"/><circle cx="60" cy="47.5" r="1.8"/><circle cx="60" cy="62.5" r="1.8"/></g></symbol>
+</defs></svg>
+
+<header><div class="wrap bar">
+<a class="brand" href="#inicio" aria-label="LabFAM inicio"><svg><use href="#logo"/></svg><span><b>LabFAM</b><small>Servicio Técnico Informático</small></span></a>
+<nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#como-funciona">Cómo funciona</a><a href="#por-que">Por qué LabFAM</a><a href="#faq">Preguntas</a></nav>
+<a class="btn sm" href="tel:+542616173357">📞 <span>261 617-3357</span></a>
+</div></header>
+
+<main id="inicio">
+<div class="hero"><div class="wrap">
+<div>
+<span class="badge">¡Solución sin cargo! Ajustamos el presupuesto según la situación</span>
+<h1>Soporte técnico informático <em>remoto</em>, sin moverte de tu casa</h1>
+<p class="lead">Instalamos programas, mantenemos tu equipo en óptimas condiciones y eliminamos virus y malware. Soluciones remotas al instante.</p>
+<div class="cta"><a class="btn" href="https://wa.me/5492616173357" target="_blank" rel="noopener">Escribinos por WhatsApp</a><a class="btn ghost" href="tel:+542616173357">Llamar al 261 617-3357</a></div>
+</div>
+<div class="card-hero">
+<svg><use href="#logo"/></svg>
+<h3>Conexión remota segura</h3>
+<p>Resolvemos desde donde estemos, vos seguís con tu día.</p>
+<ul class="checks"><li>Sin traslados ni esperas</li><li>Atención personalizada</li><li>Presupuesto acorde a cada caso</li></ul>
+</div>
+</div></div>
+
+<section id="servicios"><div class="wrap">
+<span class="eyebrow">Servicios</span>
+<h2>Todo lo que tu equipo necesita</h2>
+<p class="sub">Tres áreas de trabajo para que tu computadora funcione rápido, segura y con los programas que usás.</p>
+<div class="grid3">
+<article class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg></div>
+<h3>Instalación de programas</h3><p>Dejamos todo listo y configurado, ¡sin moverte!</p>
+<ul><li>Paquetes de Office</li><li>Software de diseño</li><li>Antivirus y más</li></ul></article>
+<article class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></div>
+<h3>Mantenimiento integral</h3><p>Tu equipo más ágil y al día.</p>
+<ul><li>Optimización del sistema</li><li>Limpieza de archivos</li><li>Actualizaciones de seguridad</li></ul></article>
+<article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+<h3>Eliminación de virus y malware</h3><p>Recuperamos tu equipo y protegemos tu información.</p>
+<ul><li>Detección y limpieza total</li><li>Protección de datos</li><li>Recuperación de sistema</li></ul></article>
+</div></div></section>
+
+<section id="como-funciona" class="alt"><div class="wrap">
+<span class="eyebrow">Cómo funciona</span>
+<h2>Soluciones remotas al instante</h2>
+<p class="sub">Un proceso simple, pensado para que no pierdas tiempo.</p>
+<div class="steps">
+<div class="step"><h3>Contanos qué pasa</h3><p>Escribinos o llamanos y explicanos el problema o lo que necesitás instalar.</p></div>
+<div class="step"><h3>Nos conectamos a distancia</h3><p>Accedemos a tu equipo de forma remota y resolvemos mientras vos lo ves.</p></div>
+<div class="step"><h3>Listo para usar</h3><p>Tu computadora queda funcionando y con las medidas de seguridad necesarias.</p></div>
+</div></div></section>
+
+<section id="por-que"><div class="wrap">
+<span class="eyebrow">Por qué LabFAM</span>
+<h2>Servicio técnico cercano y confiable</h2>
+<p class="sub">Combinamos rapidez, seguridad y precios flexibles.</p>
+<div class="grid4">
+<div class="why"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8"/></svg></div><h3>100 % remoto</h3><p>Sin moverte de tu casa u oficina.</p></div>
+<div class="why"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Respuesta rápida</h3><p>Soluciones al instante, sin demoras.</p></div>
+<div class="why"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5Z"/></svg></div><h3>Tus datos protegidos</h3><p>Cuidamos tu información en cada paso.</p></div>
+<div class="why"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M16.5 7.5c-.8-1.2-2.4-2-4.5-2-2.6 0-4.5 1.3-4.5 3.2 0 4.4 9 2 9 6.2 0 2-2 3.1-4.5 3.1-2.2 0-3.9-.9-4.8-2.3"/></svg></div><h3>Presupuesto flexible</h3><p>Ajustamos el presupuesto según la situación.</p></div>
+</div></div></section>
+
+<section class="alt" id="faq"><div class="wrap">
+<span class="eyebrow">Preguntas frecuentes</span>
+<h2>Resolvemos tus dudas</h2>
+<div class="faq" style="margin-top:28px">
+<details><summary>¿Tengo que llevar mi equipo a algún lado?</summary><p>No. Todo el servicio se realiza de forma remota, por lo que no necesitás trasladarte.</p></details>
+<details><summary>¿Qué programas pueden instalar?</summary><p>Paquetes de Office, software de diseño, antivirus y otros programas que necesites. Consultanos por el que buscás.</p></details>
+<details><summary>¿Cuánto cuesta el servicio?</summary><p>Ajustamos el presupuesto según cada situación. Escribinos o llamanos y te orientamos.</p></details>
+<details><summary>¿Pueden eliminar un virus de mi computadora?</summary><p>Sí. Realizamos detección y limpieza total, protección de datos y recuperación del sistema.</p></details>
+</div></div></section>
+
+<section id="contacto"><div class="wrap"><div class="band">
+<h2>¿Necesitás ayuda con tu computadora?</h2>
+<p>Contactanos ahora y recibí una solución remota al instante.</p>
+<div class="cta"><a class="btn" href="https://wa.me/5492616173357" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" href="tel:+542616173357">📞 261 617-3357</a></div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 LabFAM · Servicio Técnico Informático</span><span>Soluciones remotas al instante</span></div></footer>
+</body>
+</html>
