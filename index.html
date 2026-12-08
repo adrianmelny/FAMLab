@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LabFAM | Servicio Técnico Informático Remoto</title>
 <meta name="description" content="Servicio técnico informático remoto: instalación de programas con licencia, mantenimiento y eliminación de virus y malware, sin moverte de tu casa. Consulta sin costo.">
@@ -455,8 +456,105 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   .cred-item .ci-icon{margin:0;flex:none}
   .cred-item h3{margin:0 0 2px}
 }
+/* ===== SCROLLYTELLING ===== */
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;pointer-events:none}
+.progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--brand-d),var(--brand));transform:scaleX(0);transform-origin:left;border-radius:0 3px 3px 0}
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+.story{--hh:calc(74px + env(safe-area-inset-top,0px));--n:4;padding:0;background:var(--surface);border-block:1px solid var(--line)}
+.story-intro{padding:88px 0 40px}
+.story-intro .sub{margin-bottom:0}
+.story-track{position:relative;height:calc((100vh - var(--hh)) + var(--n) * 85vh);height:calc((100svh - var(--hh)) + var(--n) * 85svh)}
+.story-sticky{position:sticky;top:var(--hh);height:calc(100vh - var(--hh));height:calc(100svh - var(--hh));display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:center;padding-bottom:24px}
+
+.rail{display:flex;align-items:center;gap:0;margin-bottom:34px;position:relative}
+.rail::before,.rail::after{content:"";position:absolute;left:19px;height:2px;top:50%;margin-top:-1px;border-radius:2px}
+.rail::before{right:19px;background:var(--line)}
+.rail::after{width:calc((100% - 38px) * var(--p,0));background:var(--brand)}
+.rail button{position:relative;z-index:1;flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--muted);font:800 12px 'Montserrat',sans-serif;cursor:pointer;display:grid;place-items:center;transition:background .25s,border-color .25s,color .25s,transform .25s,box-shadow .25s}
+.rail button + button{margin-left:auto}
+.rail button.done{border-color:var(--brand);color:var(--brand)}
+.rail button.on{background:var(--brand);border-color:var(--brand);color:var(--on-brand);transform:scale(1.14);box-shadow:0 0 0 6px var(--ring)}
+.rail button:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+
+.story-steps{position:relative;min-height:250px}
+.story-step{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(18px);pointer-events:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.story-step.on{opacity:1;transform:none;pointer-events:auto}
+.story-step .eyebrow{display:block;margin-bottom:8px}
+.story-step h3{margin:0 0 12px;font-size:clamp(24px,2.9vw,34px);letter-spacing:-.9px;line-height:1.14;font-weight:800}
+.story-step p{margin:0 0 20px;color:var(--muted);font-size:16.5px;line-height:1.65;max-width:470px}
+
+.stage{position:relative;width:100%;max-height:100%;aspect-ratio:1/.88;border-radius:var(--r-xl);background:var(--bg);border:1px solid var(--line);box-shadow:var(--shadow-lg);overflow:hidden;display:flex;flex-direction:column}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(closest-side at 80% 0%,var(--soft),transparent 70%);opacity:.8;pointer-events:none}
+.stage-bar{position:relative;display:flex;align-items:center;gap:7px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface);z-index:2}
+.stage-bar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.stage-bar i:first-child{background:var(--brand)}
+.stage-title{margin-left:10px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.2px}
+.stage-live{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--brand);background:var(--soft);padding:5px 11px;border-radius:999px;white-space:nowrap}
+.stage-live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--ring)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.stage-body{position:relative;flex:1;min-height:0}
+.sc{position:absolute;inset:0;padding:28px;display:flex;flex-direction:column;justify-content:center;gap:12px;opacity:0;transform:scale(.97) translateY(10px);pointer-events:none;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.stage[data-step="0"] .sc-0,.stage[data-step="1"] .sc-1,.stage[data-step="2"] .sc-2,.stage[data-step="3"] .sc-3{opacity:1;transform:none}
+
+[data-at]{opacity:0;transform:translateY(12px) scale(.96);transition:opacity .4s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+[data-at].on{opacity:1;transform:none}
+
+/* escena 0: chat */
+.bub{max-width:82%;padding:12px 16px;border-radius:18px;font-size:13.5px;font-weight:500;line-height:1.45;box-shadow:var(--shadow-sm)}
+.bub.me{align-self:flex-end;background:var(--brand);color:var(--on-brand);border-bottom-right-radius:5px}
+.bub.them{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:5px}
+.bub b{color:var(--brand)}
+
+/* escena 1: conexión */
+.link-row{display:flex;align-items:center;gap:0}
+.node{flex:none;width:96px;text-align:center;font-size:12px;font-weight:700}
+.node .nb{width:76px;height:76px;margin:0 auto 10px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-md);display:grid;place-items:center}
+.node .nb svg{width:38px;height:38px;stroke:var(--brand);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wire{flex:1;position:relative;height:4px;margin:0 6px 26px;background:var(--line);border-radius:4px;overflow:visible}
+.wire::before{content:"";position:absolute;inset:0;border-radius:4px;background:repeating-linear-gradient(90deg,var(--brand) 0 10px,transparent 10px 20px);background-size:20px 4px;animation:flow .8s linear infinite;transform-origin:left;transform:scaleX(calc(var(--sp,0) * 2.2));transform:scaleX(min(1,calc(var(--sp,0) * 2.2)))}
+@keyframes flow{to{background-position:20px 0}}
+.wire .lock{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:var(--brand);display:grid;place-items:center;box-shadow:0 0 0 6px var(--ring)}
+.wire .lock svg{width:16px;height:16px;stroke:var(--on-brand);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.badge-ok{align-self:center;display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:700;box-shadow:var(--shadow-sm)}
+.badge-ok::before{content:"✓";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--brand);color:var(--on-brand);font-size:10px;font-weight:900}
+
+/* escena 2: tareas */
+.task{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;box-shadow:var(--shadow-sm)}
+.task-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-bottom:10px}
+.task-top em{font-style:normal;font-size:12px;color:var(--brand);font-weight:800;font-variant-numeric:tabular-nums}
+.task-bar{height:8px;border-radius:8px;background:var(--soft);overflow:hidden}
+.task-bar i{display:block;height:100%;width:calc(var(--v,0) * 100%);border-radius:8px;background:linear-gradient(90deg,var(--brand-d),var(--brand))}
+
+/* escena 3: listo */
+.done-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-bottom:6px}
+.done-ring{width:92px;height:92px;border-radius:50%;background:var(--brand);display:grid;place-items:center;box-shadow:0 0 0 10px var(--ring),0 18px 36px -12px var(--brand)}
+.done-ring svg{width:46px;height:46px;stroke:var(--on-brand);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.done-head b{font-size:20px;letter-spacing:-.4px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700;box-shadow:var(--shadow-sm)}
+.chip::before{content:"✓ ";color:var(--brand);font-weight:900}
+
+@media (max-width:900px){
+  .story-intro{padding:60px 0 28px}
+  .story-sticky{grid-template-columns:1fr;grid-template-rows:minmax(0,44%) minmax(0,1fr);gap:18px;padding-top:14px;padding-bottom:14px}
+  .stage{order:-1;aspect-ratio:auto;height:100%}
+  .stage-bar{padding:10px 14px}
+  .sc{padding:14px 16px;gap:8px}
+  .bub{font-size:12px;padding:9px 13px}
+  .node{width:72px;font-size:11px}.node .nb{width:54px;height:54px;border-radius:16px;margin-bottom:6px}.node .nb svg{width:28px;height:28px}
+  .done-ring{width:60px;height:60px;box-shadow:0 0 0 6px var(--ring)}.done-ring svg{width:30px}
+  .task{padding:9px 12px}.task-top{margin-bottom:6px;font-size:12px}
+  .rail{margin-bottom:16px}
+  .story-steps{min-height:180px}
+  .story-step h3{font-size:22px;margin-bottom:8px}
+  .story-step p{font-size:14.5px;margin-bottom:14px}
+}
+@media (max-width:420px){.stage-title{display:none}}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -469,7 +567,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 <a class="brand" href="#inicio" aria-label="LabFAM inicio"><svg><use href="#logo"/></svg><span><b>LabFAM</b><small>Servicio Técnico Remoto</small></span></a>
 <nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#como-funciona">Cómo funciona</a><a href="#por-que">Por qué LabFAM</a><a href="#faq">Preguntas</a></nav>
 <button class="btn sm" onclick="openModal()">Consulta sin costo</button>
-</div></header>
+</div><div class="progress" aria-hidden="true"><i></i></div></header>
 
 <main id="inicio">
 <div class="hero"><div class="wrap">
@@ -527,15 +625,76 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 </div>
 </div></section>
 
-<section id="como-funciona" class="alt"><div class="wrap">
+<section id="como-funciona" class="story" aria-label="Cómo funciona el servicio">
+<div class="wrap story-intro">
 <span class="eyebrow">Cómo funciona</span>
-<h2>Soluciones remotas al instante</h2>
-<p class="sub">Un proceso 100 % a distancia, pensado para que no pierdas tiempo.</p>
-<div class="steps">
-<div class="step"><h3>Contanos qué pasa</h3><p>Escribinos por WhatsApp y explicanos el problema o lo que necesitás instalar.</p></div>
-<div class="step"><h3>Nos conectamos a distancia</h3><p>Accedemos a tu equipo de forma remota y resolvemos mientras vos lo ves.</p></div>
-<div class="step"><h3>Listo para usar</h3><p>Tu computadora queda funcionando y con las medidas de seguridad necesarias.</p></div>
-</div></div></section>
+<h2>Mirá cómo resolvemos tu problema, paso a paso</h2>
+<p class="sub">Seguí el scroll y descubrí cómo trabajamos 100 % a distancia, desde tu primer mensaje hasta que tu equipo queda listo.</p>
+</div>
+
+<div class="story-track" id="storyTrack">
+<div class="story-sticky" id="storySticky">
+<div class="wrap" style="display:contents">
+
+<div class="story-copy" style="padding-left:max(24px,calc((100vw - 1140px)/2 + 24px))">
+<div class="rail" id="rail" role="tablist" aria-label="Pasos">
+<button type="button" role="tab" aria-label="Paso 1">01</button>
+<button type="button" role="tab" aria-label="Paso 2">02</button>
+<button type="button" role="tab" aria-label="Paso 3">03</button>
+<button type="button" role="tab" aria-label="Paso 4">04</button>
+</div>
+<div class="story-steps" aria-live="polite">
+<article class="story-step"><span class="eyebrow">Paso 1</span><h3>Contanos qué pasa</h3><p>Escribinos por WhatsApp y explicanos el problema o lo que necesitás instalar. La consulta inicial no tiene costo.</p></article>
+<article class="story-step"><span class="eyebrow">Paso 2</span><h3>Nos conectamos a distancia</h3><p>Usamos <strong>AnyDesk</strong> para que estés siempre seguro: la conexión solo se establece con tu <strong>clave de acceso</strong> y tu autorización. Vos ves todo lo que hacemos y podés cortar la sesión cuando quieras.</p><a class="btn ghost sm" href="https://anydesk.com/es/downloads/windows" target="_blank" rel="noopener">Descargar AnyDesk para Windows <span aria-hidden="true">↗</span></a></article>
+<article class="story-step"><span class="eyebrow">Paso 3</span><h3>Resolvemos mientras lo ves</h3><p>Limpiamos virus y malware, optimizamos el sistema e instalamos tus programas con licencia o alternativas libres.</p></article>
+<article class="story-step"><span class="eyebrow">Paso 4</span><h3>Listo para usar</h3><p>Tu computadora queda funcionando y con las medidas de seguridad necesarias. Soluciones remotas al instante.</p><button class="btn" type="button" onclick="openModal()">Armar mi consulta <span class="tag">Sin costo</span></button></article>
+</div>
+</div>
+
+<div class="stage" id="stage" data-step="0" style="margin-right:max(24px,calc((100vw - 1140px)/2 + 24px))">
+<div class="stage-bar"><i></i><i></i><i></i><span class="stage-title">LabFAM · Sesión remota</span><span class="stage-live" id="stageStatus">Esperando consulta</span></div>
+<div class="stage-body">
+
+<div class="sc sc-0">
+<div class="bub me" data-s="0" data-at="0.05">Hola, mi computadora va muy lenta y aparecen ventanas raras…</div>
+<div class="bub them" data-s="0" data-at="0.3"><b>LabFAM:</b> ¡Hola! Te ayudamos ahora mismo. La consulta no tiene costo.</div>
+<div class="bub me" data-s="0" data-at="0.55">Genial, ¿podemos empezar ya?</div>
+<div class="bub them" data-s="0" data-at="0.78"><b>LabFAM:</b> Sí. Descargá AnyDesk y te paso el acceso con clave.</div>
+</div>
+
+<div class="sc sc-1">
+<div class="link-row">
+<div class="node" data-s="1" data-at="0.02"><div class="nb"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>Tu equipo</div>
+<div class="wire"><span class="lock" data-s="1" data-at="0.5"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+<div class="node" data-s="1" data-at="0.02"><div class="nb"><svg viewBox="0 0 100 112" style="width:38px;height:42px"><use href="#logo"/></svg></div>LabFAM</div>
+</div>
+<div class="badge-ok" data-s="1" data-at="0.65">Conexión segura por AnyDesk</div>
+<div class="chip" style="align-self:center" data-s="1" data-at="0.82">Acceso protegido con clave</div>
+</div>
+
+<div class="sc sc-2">
+<div class="task" data-from="0.00" data-to="0.40"><div class="task-top"><span>Detección y limpieza de malware</span><em>0%</em></div><div class="task-bar"><i></i></div></div>
+<div class="task" data-from="0.30" data-to="0.70"><div class="task-top"><span>Optimización del sistema</span><em>0%</em></div><div class="task-bar"><i></i></div></div>
+<div class="task" data-from="0.60" data-to="0.98"><div class="task-top"><span>Instalación de programas con licencia</span><em>0%</em></div><div class="task-bar"><i></i></div></div>
+</div>
+
+<div class="sc sc-3">
+<div class="done-head"><div class="done-ring" data-s="3" data-at="0.02"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><b data-s="3" data-at="0.1">Tu equipo está listo</b></div>
+<div class="chips">
+<span class="chip" data-s="3" data-at="0.2">Sin virus ni malware</span>
+<span class="chip" data-s="3" data-at="0.4">Sistema optimizado</span>
+<span class="chip" data-s="3" data-at="0.6">Software con licencia</span>
+<span class="chip" data-s="3" data-at="0.8">Datos protegidos</span>
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</section>
 
 <section id="por-que"><div class="wrap">
 <span class="eyebrow">Por qué LabFAM</span>
@@ -552,6 +711,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 <span class="eyebrow">Preguntas frecuentes</span>
 <h2>Resolvemos tus dudas</h2>
 <div class="faq">
+<details><summary>¿Cómo se conectan a mi computadora? ¿Es seguro?</summary><p>Usamos AnyDesk, un programa de acceso remoto. La conexión solo se establece con tu clave de acceso y tu autorización, y podés ver y cortar la sesión en cualquier momento. Podés descargarlo desde <a href="https://anydesk.com/es/downloads/windows" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">anydesk.com</a>.</p></details>
 <details><summary>¿Tengo que llevar mi equipo a algún lado?</summary><p>No. Todo el servicio se realiza de forma remota, por lo que no necesitás trasladarte.</p></details>
 <details><summary>¿Qué programas pueden instalar?</summary><p>Instalamos software original con licencia y priorizamos alternativas de código abierto por seguridad. Para programas pagos como Microsoft Office te asesoramos para adquirir la licencia correspondiente.</p></details>
 <details><summary>¿Instalan programas piratas?</summary><p>No. Por seguridad de nuestros clientes, no instalamos cracks ni versiones piratas. Solo trabajamos con software original con licencia o alternativas libres y auditables.</p></details>
@@ -802,6 +962,108 @@ function enviarWhatsApp(){
 document.addEventListener('keydown', function(e){
   if(e.key === 'Escape') closeModal();
 });
+
+/* ===== SCROLLYTELLING + ANIMACIONES DE SCROLL ===== */
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var clamp = function(v){ return Math.min(1, Math.max(0, v)); };
+
+  /* Reveal al entrar en pantalla */
+  var sel = '.section-head,#por-que .wrap>.eyebrow,#por-que .wrap>h2,#por-que .wrap>.sub,#faq .wrap>.eyebrow,#faq .wrap>h2,.card,.license-block,.why,details,.band,.cred-header,.cred-institution,.cred-item';
+  var items = [].slice.call(document.querySelectorAll(sel));
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return;
+        e.target.classList.add('in'); io.unobserve(e.target);
+        setTimeout(function(){ e.target.classList.remove('reveal','in'); e.target.style.removeProperty('--d'); }, 1000);
+      });
+    },{threshold:.15, rootMargin:'0px 0px -6% 0px'});
+    items.forEach(function(el,i){ el.style.setProperty('--d', (i%4)*0.08+'s'); el.classList.add('reveal'); io.observe(el); });
+  }
+
+  /* Elementos del scrollytelling */
+  var track = document.getElementById('storyTrack');
+  var sticky = document.getElementById('storySticky');
+  var stage = document.getElementById('stage');
+  var rail = document.getElementById('rail');
+  var btns = [].slice.call(rail.querySelectorAll('button'));
+  var steps = [].slice.call(document.querySelectorAll('.story-step'));
+  var ats = [].slice.call(stage.querySelectorAll('[data-at]'));
+  var tasks = [].slice.call(stage.querySelectorAll('.task'));
+  var status = document.getElementById('stageStatus');
+  var STATUS = ['Esperando consulta','Conectando…','Trabajando en remoto','Resuelto ✓'];
+  var N = steps.length, stickyTop = 0, lastStep = -1;
+  var bar = document.querySelector('.progress i');
+  var heroCard = document.querySelector('.card-hero');
+
+  function measure(){ stickyTop = parseFloat(getComputedStyle(sticky).top) || 0; }
+
+  function render(){
+    var y = window.pageYOffset;
+
+    /* barra de progreso de lectura */
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if(bar) bar.style.transform = 'scaleX(' + (max > 0 ? clamp(y / max) : 0) + ')';
+
+    /* leve parallax del hero */
+    if(heroCard && !reduce && y < 900) heroCard.style.transform = 'translateY(' + (y * 0.07).toFixed(1) + 'px)';
+
+    /* progreso del scrollytelling */
+    var r = track.getBoundingClientRect();
+    var total = track.offsetHeight - sticky.offsetHeight;
+    var p = total > 0 ? clamp((stickyTop - r.top) / total) : 0;
+    var raw = p * N;
+    var step = Math.min(N - 1, Math.floor(raw));
+    var sp = p >= 1 ? 1 : raw - step;
+
+    stage.style.setProperty('--sp', sp.toFixed(3));
+    rail.style.setProperty('--p', Math.min(1, (step + sp) / (N - 1)).toFixed(3));
+
+    if(step !== lastStep){
+      lastStep = step;
+      stage.dataset.step = step;
+      status.textContent = STATUS[step];
+      steps.forEach(function(s,i){ s.classList.toggle('on', i === step); });
+      btns.forEach(function(b,i){
+        b.classList.toggle('on', i === step);
+        b.classList.toggle('done', i < step);
+        if(i === step) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current');
+      });
+    }
+
+    ats.forEach(function(el){
+      var s = +el.dataset.s, at = +el.dataset.at;
+      el.classList.toggle('on', step > s || (step === s && sp >= at));
+    });
+
+    tasks.forEach(function(t){
+      var from = +t.dataset.from, to = +t.dataset.to, v;
+      if(step < 2) v = 0; else if(step > 2) v = 1; else v = clamp((sp - from) / (to - from));
+      t.style.setProperty('--v', v.toFixed(3));
+      t.querySelector('em').textContent = Math.round(v * 100) + '%';
+    });
+  }
+
+  var ticking = false;
+  function onScroll(){
+    if(ticking) return; ticking = true;
+    requestAnimationFrame(function(){ ticking = false; render(); });
+  }
+
+  /* Navegación por los pasos */
+  btns.forEach(function(b,i){
+    b.addEventListener('click', function(){
+      var total = track.offsetHeight - sticky.offsetHeight;
+      var top = window.pageYOffset + track.getBoundingClientRect().top - stickyTop + total * ((i + 0.12) / N);
+      window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+
+  window.addEventListener('scroll', onScroll, { passive:true });
+  window.addEventListener('resize', function(){ measure(); onScroll(); });
+  measure(); render();
+})();
 </script>
 </body>
 </html>
